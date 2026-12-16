@@ -1,6 +1,6 @@
-# CPUInfer
+# mini_infer
 
-CPUInfer is a small, deliberately unoptimized language-model inference engine
+mini_infer is a small, deliberately unoptimized language-model inference engine
 for CPUs. It is an **educational tutorial project**, created to make the
 fundamentals of LLM inference easier to study by implementing the model's
 forward pass instead of hiding it behind a high-level inference runtime.
@@ -10,7 +10,7 @@ available here: [Watch Part 1](https://youtu.be/ASsL_czEuLA).
 
 ## Why I Built This
 
-I built CPUInfer to learn how a language model turns weights and input tokens
+I built mini_infer to learn how a language model turns weights and input tokens
 into the next-token scores—and to share that learning process. Starting with a
 simple scalar CPU backend makes the individual operations visible and gives
 future tutorial steps a clear baseline to profile and optimize.
@@ -36,7 +36,7 @@ Building this project is a practical way to explore:
 
 ## Architecture
 
-![CPUInfer architecture](docs/architecture.svg)
+![mini_infer architecture](docs/architecture.svg)
 
 The engine applies the Transformer layers to the input sequence and returns
 logits for its final token. The command-line program selects the highest-score
@@ -76,7 +76,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
-The executable is typically produced at `build/cpuinfer` on Linux. On
+The executable is typically produced at `build/mini_infer` on Linux. On
 multi-configuration generators, such as Visual Studio, it may be under
 `build/Release/`.
 
@@ -85,7 +85,7 @@ multi-configuration generators, such as Visual Studio, it may be under
 Use a compatible **F32 GGUF** model:
 
 ```sh
-./build/cpuinfer --model path/to/model-f32.gguf \
+./build/mini_infer --model path/to/model-f32.gguf \
   --prompt "The capital of France is" \
   --max-tokens 16
 ```
@@ -111,7 +111,7 @@ Python tools require their respective packages to be installed separately.
 | Path | Purpose |
 | --- | --- |
 | `src/` | GGUF access, tokenizer integration, model loading, scalar backend, inference engine, and CLI. |
-| `include/cpuinfer/` | Public interfaces and shared model, backend, and profiling types. |
+| `include/mini_infer/` | Public interfaces and shared model, backend, and profiling types. |
 | `tools/` | Reference-logit generation and comparison scripts. |
 | `bench/` | CPU hardware probe programs. |
 | `cmake/` | Dependency setup and the llama.cpp patch used by the build. |

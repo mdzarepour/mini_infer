@@ -1,5 +1,5 @@
-#ifndef CPUINFER_MAPPED_BYTES_HPP_
-#define CPUINFER_MAPPED_BYTES_HPP_
+#ifndef MINI_INFER_MAPPED_BYTES_HPP_
+#define MINI_INFER_MAPPED_BYTES_HPP_
 
 #include <sys/mman.h>
 
@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <memory>
 
-namespace cpuinfer {
+namespace mini_infer {
 
 struct Unmap {
   size_t size = 0;
@@ -17,6 +17,6 @@ struct Unmap {
 
 using MappedBytes = std::unique_ptr<uint8_t, Unmap>;
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_MAPPED_BYTES_HPP_
+#endif // MINI_INFER_MAPPED_BYTES_HPP_

@@ -1,4 +1,4 @@
-#include "cpuinfer/gguf.hpp"
+#include "mini_infer/gguf.hpp"
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <cstdio>
@@ -8,7 +8,7 @@
 #include "ggml.h"
 #include "gguf.h"
 
-namespace cpuinfer {
+namespace mini_infer {
 namespace {
 
 template <typename T>
@@ -100,12 +100,15 @@ GgufFile GgufFile::Open(const std::string &path) {
   const auto *metadata = result.metadata_.get();
   const size_t data_offset = gguf_get_data_offset(metadata);
 
-  if (count > 0) {
-    const size_t last = gguf_get_tensor_offset(metadata, count - 1);
-    const size_t bytes = gguf_get_tensor_size(metadata, count - 1);
-
-    if (data_offset > size || last > size - data_offset ||
-        bytes > size - data_offset - last) {
+  if (data_offset > size) {
+    throw std::runtime_error(
+        "GGUF tensor data offset extends past end of file: " + path);
+  }
+  for (int64_t i = 0; i < count; ++i) {
+    const size_t offset = gguf_get_tensor_offset(metadata, i);
+    const size_t bytes = gguf_get_tensor_size(metadata, i);
+    if (offset > size - data_offset ||
+        bytes > size - data_offset - offset) {
       throw std::runtime_error("GGUF tensor data extends past end of file: " +
                                path);
     }

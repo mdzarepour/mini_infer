@@ -1,5 +1,5 @@
-#ifndef CPUINFER_GGUF_HPP_
-#define CPUINFER_GGUF_HPP_
+#ifndef MINI_INFER_GGUF_HPP_
+#define MINI_INFER_GGUF_HPP_
 
 #include <array>
 #include <cstddef>
@@ -8,11 +8,11 @@
 #include <optional>
 #include <string>
 
-#include "cpuinfer/mapped_bytes.hpp"
+#include "mini_infer/mapped_bytes.hpp"
 
 struct gguf_context;
 
-namespace cpuinfer {
+namespace mini_infer {
 
 enum class GgmlType : uint32_t {
   F32 = 0,
@@ -60,6 +60,6 @@ private:
   std::unique_ptr<gguf_context, FreeMetadata> metadata_;
 };
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_GGUF_HPP_
+#endif // MINI_INFER_GGUF_HPP_

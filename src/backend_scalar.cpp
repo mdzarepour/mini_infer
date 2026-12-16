@@ -5,9 +5,9 @@
 #include <string>
 #include <vector>
 
-#include "cpuinfer/backend.hpp"
+#include "mini_infer/backend.hpp"
 
-namespace cpuinfer {
+namespace mini_infer {
 
 RopeTable RopeTable::build(int32_t max_pos, int32_t head_dim, float theta) {
   RopeTable table;

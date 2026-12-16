@@ -5,8 +5,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)
 endif()
 
-# llama.cpp provides the GGUF reader and vocabulary. cpuinfer owns model execution.
-function(cpuinfer_fetch_dependencies)
+# llama.cpp provides the GGUF reader and vocabulary. mini_infer owns model execution.
+function(mini_infer_fetch_dependencies)
     set(BUILD_SHARED_LIBS OFF)
     set(GGML_METAL OFF)
     set(GGML_ACCELERATE OFF)
@@ -42,4 +42,4 @@ function(cpuinfer_fetch_dependencies)
     target_include_directories(llama SYSTEM PRIVATE ${unordered_dense_SOURCE_DIR}/include)
 endfunction()
 
-cpuinfer_fetch_dependencies()
+mini_infer_fetch_dependencies()

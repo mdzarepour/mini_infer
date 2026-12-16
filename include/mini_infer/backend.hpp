@@ -1,12 +1,12 @@
-#ifndef CPUINFER_BACKEND_HPP_
-#define CPUINFER_BACKEND_HPP_
+#ifndef MINI_INFER_BACKEND_HPP_
+#define MINI_INFER_BACKEND_HPP_
 
 #include <cstdint>
 #include <vector>
 
-#include "cpuinfer/model.hpp"
+#include "mini_infer/model.hpp"
 
-namespace cpuinfer {
+namespace mini_infer {
 
 // Precomputed RoPE rotation angles: cos/sin of (pos * theta^(-2i/head_dim)) for
 // every position and pair i.
@@ -51,6 +51,6 @@ struct BackendOps {
 
 BackendOps MakeScalarBackend();
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_BACKEND_HPP_
+#endif // MINI_INFER_BACKEND_HPP_

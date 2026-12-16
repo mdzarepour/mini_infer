@@ -1,15 +1,15 @@
-#ifndef CPUINFER_ENGINE_HPP_
-#define CPUINFER_ENGINE_HPP_
+#ifndef MINI_INFER_ENGINE_HPP_
+#define MINI_INFER_ENGINE_HPP_
 
 #include <cstdint>
 #include <span>
 #include <vector>
 
-#include "cpuinfer/backend.hpp"
-#include "cpuinfer/model.hpp"
-#include "cpuinfer/profiler.hpp"
+#include "mini_infer/backend.hpp"
+#include "mini_infer/model.hpp"
+#include "mini_infer/profiler.hpp"
 
-namespace cpuinfer {
+namespace mini_infer {
 
 class Engine {
 public:
@@ -42,6 +42,6 @@ private:
   void ensure_activation_buffers(int32_t num_tokens);
 };
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_ENGINE_HPP_
+#endif // MINI_INFER_ENGINE_HPP_

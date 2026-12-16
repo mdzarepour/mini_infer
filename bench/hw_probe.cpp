@@ -15,7 +15,7 @@
 #include <thread>
 #include <vector>
 
-#include "../include/cpuinfer/amx.hpp"
+#include "../include/mini_infer/amx.hpp"
 
 namespace {
 
@@ -94,7 +94,7 @@ uint8_t kernel_neon_tbl1(uint64_t iters) {
 
 template <int banks, typename Step>
 [[clang::noinline]] void AmxThroughput(uint64_t iters, Step step) {
-  const cpuinfer::amx::ScopeGuard amx;
+  const mini_infer::amx::ScopeGuard amx;
   for (uint64_t i = 0; i < iters; ++i) {
 #pragma clang loop unroll(full)
     for (int op = 0; op < 8; ++op) {
@@ -105,17 +105,17 @@ template <int banks, typename Step>
 
 void kernel_amx_fma32(uint64_t iters) {
   AmxThroughput<4>(
-      iters, [](int bank) { cpuinfer::amx::outer_fma_f32(bank, 0, 0, false); });
+      iters, [](int bank) { mini_infer::amx::outer_fma_f32(bank, 0, 0, false); });
 }
 
 void kernel_amx_fma16(uint64_t iters) {
   AmxThroughput<2>(iters, [](int bank) {
-    cpuinfer::amx::outer_fma_f16_to_f16(bank, 0, 0, false);
+    mini_infer::amx::outer_fma_f16_to_f16(bank, 0, 0, false);
   });
 }
 
 void kernel_amx_mac16_i8i32(uint64_t iters) {
-  AmxThroughput<1>(iters, [](int) { CPUINFER_AMX_OP_GPR(14, 7ULL << 60); });
+  AmxThroughput<1>(iters, [](int) { MINI_INFER_AMX_OP_GPR(14, 7ULL << 60); });
 }
 
 template <typename Work>

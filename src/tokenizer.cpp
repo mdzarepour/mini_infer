@@ -1,14 +1,14 @@
-#include "cpuinfer/tokenizer.hpp"
+#include "mini_infer/tokenizer.hpp"
 
 #include <array>
 #include <limits>
 #include <stdexcept>
 #include <utility>
 
-#include "cpuinfer/gguf.hpp"
+#include "mini_infer/gguf.hpp"
 #include "llama.h"
 
-namespace cpuinfer {
+namespace mini_infer {
 
 void Tokenizer::FreeModel::operator()(llama_model *model) const noexcept {
   llama_model_free(model);
@@ -55,7 +55,8 @@ std::vector<int32_t> Tokenizer::Encode(std::string_view text) const {
   std::vector<int32_t> tokens(text.size());
   auto tokenize = [&] {
     return llama_tokenize(vocab(), text.data(), length, tokens.data(),
-                          static_cast<int32_t>(tokens.size()),/false,true);
+                          static_cast<int32_t>(tokens.size()),
+                          /*add_special=*/false, /*parse_special=*/true);
   };
 
   int32_t count = tokenize();

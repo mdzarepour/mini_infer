@@ -1,10 +1,10 @@
-#include "cpuinfer/engine.hpp"
+#include "mini_infer/engine.hpp"
 
 #include <cmath>
 #include <numeric>
 #include <stdexcept>
 
-namespace cpuinfer {
+namespace mini_infer {
 
 Engine::Engine(const ModelWeights &weights, BackendOps backend,
                int32_t max_seq_len)

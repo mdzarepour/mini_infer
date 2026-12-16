@@ -1,5 +1,5 @@
-#ifndef CPUINFER_PROFILER_HPP_
-#define CPUINFER_PROFILER_HPP_
+#ifndef MINI_INFER_PROFILER_HPP_
+#define MINI_INFER_PROFILER_HPP_
 
 #include <sys/resource.h>
 
@@ -8,7 +8,7 @@
 #include <cstdint>
 #include <cstdio>
 
-namespace cpuinfer {
+namespace mini_infer {
 
 enum class OpKind : size_t {
   Embed = 0,
@@ -88,6 +88,6 @@ struct ScopedOpTimer {
   }
 };
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_PROFILER_HPP_
+#endif // MINI_INFER_PROFILER_HPP_

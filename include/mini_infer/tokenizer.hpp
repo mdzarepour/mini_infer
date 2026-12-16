@@ -1,5 +1,5 @@
-#ifndef CPUINFER_TOKENIZER_HPP_
-#define CPUINFER_TOKENIZER_HPP_
+#ifndef MINI_INFER_TOKENIZER_HPP_
+#define MINI_INFER_TOKENIZER_HPP_
 
 #include <cstdint>
 #include <memory>
@@ -10,7 +10,7 @@
 struct llama_model;
 struct llama_vocab;
 
-namespace cpuinfer {
+namespace mini_infer {
 
 class GgufFile;
 
@@ -35,6 +35,6 @@ private:
   int32_t im_end_id_ = -1;
 };
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_TOKENIZER_HPP_
+#endif // MINI_INFER_TOKENIZER_HPP_

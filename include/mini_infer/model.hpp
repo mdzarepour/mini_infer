@@ -1,12 +1,12 @@
-#ifndef CPUINFER_MODEL_HPP_
-#define CPUINFER_MODEL_HPP_
+#ifndef MINI_INFER_MODEL_HPP_
+#define MINI_INFER_MODEL_HPP_
 
 #include <cstdint>
 #include <vector>
 
-#include "cpuinfer/gguf.hpp"
+#include "mini_infer/gguf.hpp"
 
-namespace cpuinfer {
+namespace mini_infer {
 
 enum class RopeType {
   NEOX = 0, // split-half pairs (j, j + head_dim/2): Qwen3, GPT-NeoX
@@ -64,6 +64,6 @@ struct ModelWeights {
   static ModelWeights LoadFromGguf(const GgufFile &gguf);
 };
 
-} // namespace cpuinfer
+} // namespace mini_infer
 
-#endif // CPUINFER_MODEL_HPP_
+#endif // MINI_INFER_MODEL_HPP_

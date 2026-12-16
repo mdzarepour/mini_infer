@@ -1,11 +1,11 @@
-#include "cpuinfer/model.hpp"
+#include "mini_infer/model.hpp"
 
 #include <algorithm>
 #include <array>
 #include <stdexcept>
 #include <string>
 
-namespace cpuinfer {
+namespace mini_infer {
 
 namespace {
 

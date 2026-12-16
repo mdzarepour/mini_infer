@@ -2,19 +2,21 @@
 #include <cstdint>
 #include <cstdio>
 #include <fstream>
+#include <limits>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
 #include "CLI/CLI.hpp"
-#include "cpuinfer/backend.hpp"
-#include "cpuinfer/engine.hpp"
-#include "cpuinfer/gguf.hpp"
-#include "cpuinfer/model.hpp"
-#include "cpuinfer/profiler.hpp"
-#include "cpuinfer/tokenizer.hpp"
+#include "mini_infer/backend.hpp"
+#include "mini_infer/engine.hpp"
+#include "mini_infer/gguf.hpp"
+#include "mini_infer/model.hpp"
+#include "mini_infer/profiler.hpp"
+#include "mini_infer/tokenizer.hpp"
 #include "llama.h"
 
-using namespace cpuinfer;
+using namespace mini_infer;
 
 namespace {
 
@@ -44,7 +46,8 @@ int main(int argc, char **argv) {
   std::string dump_logits_path;
   cli.add_option("--model", model_path, "Path to a GGUF file")->required();
   cli.add_option("--prompt", prompt, "Text to continue");
-  cli.add_option("--max-tokens", max_tokens, "How many tokens to generate");
+  cli.add_option("--max-tokens", max_tokens, "How many tokens to generate")
+      ->check(CLI::Range(0, std::numeric_limits<int32_t>::max()));
   cli.add_flag("--profile", profile, "Print where the time went");
   cli.add_option("--dump-logits", dump_logits_path,
                  "Write the first step's scores to this file");
@@ -75,8 +78,16 @@ int main(int argc, char **argv) {
 
     if (generated == 0 && !dump_logits_path.empty()) {
       std::ofstream out(dump_logits_path, std::ios::binary);
+      if (!out) {
+        throw std::runtime_error("Cannot open logits output: " +
+                                 dump_logits_path);
+      }
       out.write(reinterpret_cast<const char *>(logits.data()),
                 static_cast<std::streamsize>(logits.size_bytes()));
+      if (!out) {
+        throw std::runtime_error("Cannot write logits output: " +
+                                 dump_logits_path);
+      }
     }
 
     const int32_t next = Argmax(logits);
@@ -91,7 +102,7 @@ int main(int argc, char **argv) {
       std::chrono::duration<double>(std::chrono::steady_clock::now() - start)
           .count();
   std::printf("\n\n%d tokens in %.2f s = %.3f tok/s\n", generated, seconds,
-              generated / seconds);
+              seconds > 0.0 ? generated / seconds : 0.0);
   if (profile) {
     prof.print_report("all forward passes");
   }

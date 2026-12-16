@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
-  <title id="title">CPUInfer architecture</title>
+  <title id="title">mini_infer architecture</title>
   <desc id="description">Prompt text and a GGUF model flow through tokenization and model loading into a scalar CPU Transformer inference engine. The final-token logits drive greedy token selection and generated text. An optional profiler measures the engine.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
@@ -27,7 +27,7 @@
   </defs>
 
   <rect width="1200" height="700" rx="18" fill="#f7f9fc"/>
-  <text x="42" y="46" class="title">CPUInfer · CPU language-model inference</text>
+  <text x="42" y="46" class="title">mini_infer · CPU language-model inference</text>
   <text x="42" y="72" class="subtitle">A tutorial implementation: load weights, run the Transformer forward pass, and generate tokens.</text>
 
   <text x="48" y="120" class="section-label">INPUTS</text>
