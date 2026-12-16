@@ -1,8 +1,8 @@
 # mini_infer
 
 mini_infer is a small, deliberately unoptimized language-model inference engine
-for CPUs. It is an **educational tutorial project**, created to make the
-fundamentals of LLM inference easier to study by implementing the model's
+for CPUs. It is an **educational tutorial project**: its purpose is to make the
+fundamentals of LLM inference easier to understand by implementing the model's
 forward pass instead of hiding it behind a high-level inference runtime.
 
 The project accompanies a tutorial series on LLM inference. The first part is
@@ -20,7 +20,7 @@ memory use, model coverage, and generation features are intentionally limited.
 
 ## What I Learned
 
-Building this project is a practical way to explore:
+By building mini_infer, I learned:
 
 - How GGUF stores model metadata and tensors, and how memory-mapped files can
   expose large weight files without copying all their contents.
@@ -33,6 +33,20 @@ Building this project is a practical way to explore:
   to find where inference time is spent.
 - Why a correct, understandable baseline is useful before introducing
   architecture-specific optimizations.
+
+## Learning Path
+
+For a hands-on walkthrough, follow the inference flow through the code:
+
+1. `src/gguf.cpp` reads GGUF metadata and maps the model file; `src/tokenizer.cpp`
+   uses the model vocabulary to encode prompts and decode tokens.
+2. `src/model.cpp` turns GGUF tensors and metadata into model configuration and
+   weight views.
+3. `src/backend_scalar.cpp` implements the individual CPU operations used by
+   the Transformer.
+4. `src/engine.cpp` assembles those operations into the forward pass.
+5. `src/main.cpp` runs greedy generation; use `--profile` and the scripts in
+   `tools/` to inspect performance and compare logits with a reference.
 
 ## Architecture
 
@@ -66,19 +80,19 @@ attention biases are not supported.
 
 ## Build
 
-The project uses CMake and C++20. CMake fetches the pinned llama.cpp and CLI11
-dependencies during configuration. The implementation uses POSIX APIs for
-memory mapping and resource usage, and is intended for CPU-focused development
-(the tutorial targets ARM CPUs).
+The project uses CMake and C++20. CMake fetches pinned llama.cpp, CLI11, and
+unordered_dense dependencies during configuration. The implementation uses
+POSIX APIs for memory mapping and resource usage; Linux, particularly ARM
+CPUs, is the primary target.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
 
-The executable is typically produced at `build/mini_infer` on Linux. On
-multi-configuration generators, such as Visual Studio, it may be under
-`build/Release/`.
+The executable is typically produced at `build/mini_infer` on Linux. With a
+multi-configuration generator, it may instead be under a configuration
+directory such as `build/Release/`.
 
 ## Run
 
@@ -97,7 +111,7 @@ Available options:
 | `--model PATH` | Required path to a GGUF model file. |
 | `--prompt TEXT` | Prompt to continue (default: `The capital of France is`). |
 | `--max-tokens N` | Maximum number of tokens to generate (default: `16`). |
-| `--profile` | Print per-operation timing and peak resident memory. |
+| `--profile` | Print per-operation timing and peak resident memory (MiB). |
 | `--dump-logits PATH` | Save the first forward pass's logits as binary F32 values. |
 
 For example, add `--profile` to inspect the time spent in operations such as

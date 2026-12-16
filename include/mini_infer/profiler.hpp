@@ -35,10 +35,14 @@ struct Profiler {
             .count());
   }
 
-  static double peak_rss_mb() {
+  static double peak_rss_mib() {
     struct rusage ru{};
     getrusage(RUSAGE_SELF, &ru);
+#if defined(__APPLE__)
     return static_cast<double>(ru.ru_maxrss) / (1024.0 * 1024.0);
+#else
+    return static_cast<double>(ru.ru_maxrss) / 1024.0;
+#endif
   }
 
   void print_report(const char *title) const {
@@ -52,8 +56,8 @@ struct Profiler {
       total += ns[i];
     }
     std::fprintf(stderr,
-                 "\n=== PROFILER: %s (total=%.2f ms, peak_rss=%.1f MB) ===\n",
-                 title, total / 1e6, peak_rss_mb());
+                 "\n=== PROFILER: %s (total=%.2f ms, peak_rss=%.1f MiB) ===\n",
+                 title, total / 1e6, peak_rss_mib());
     for (size_t i = 0; i < static_cast<size_t>(OpKind::Count); ++i) {
       if (calls[i] == 0) {
         continue;
