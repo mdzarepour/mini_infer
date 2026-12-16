@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">CPUInfer architecture</title>
+  <desc id="description">Prompt text and a GGUF model flow through tokenization and model loading into a scalar CPU Transformer inference engine. The final-token logits drive greedy token selection and generated text. An optional profiler measures the engine.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172b4d; }
+      .title { font-size: 26px; font-weight: 700; }
+      .subtitle { font-size: 14px; fill: #526579; }
+      .node { fill: #ffffff; stroke: #b8c5d3; stroke-width: 2; }
+      .node-blue { fill: #eff6ff; stroke: #7aa7f7; stroke-width: 2; }
+      .node-green { fill: #ecfdf5; stroke: #6bc49a; stroke-width: 2; }
+      .node-purple { fill: #f5f3ff; stroke: #a899e8; stroke-width: 2; }
+      .node-label { font-size: 17px; font-weight: 650; text-anchor: middle; }
+      .node-detail { font-size: 13px; fill: #526579; text-anchor: middle; }
+      .section-label { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; fill: #526579; }
+      .edge { fill: none; stroke: #526579; stroke-width: 2.2; marker-end: url(#arrow); }
+      .edge-accent { fill: none; stroke: #2563eb; stroke-width: 2.4; marker-end: url(#arrow-accent); }
+      .edge-dashed { fill: none; stroke: #7b61a8; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#arrow); }
+      .edge-label { font-size: 12px; fill: #526579; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="700" rx="18" fill="#f7f9fc"/>
+  <text x="42" y="46" class="title">CPUInfer · CPU language-model inference</text>
+  <text x="42" y="72" class="subtitle">A tutorial implementation: load weights, run the Transformer forward pass, and generate tokens.</text>
+
+  <text x="48" y="120" class="section-label">INPUTS</text>
+  <rect x="48" y="140" width="195" height="82" rx="12" class="node"/>
+  <text x="145.5" y="175" class="node-label">Prompt text</text>
+  <text x="145.5" y="198" class="node-detail">Text to continue</text>
+
+  <rect x="320" y="140" width="225" height="82" rx="12" class="node-blue"/>
+  <text x="432.5" y="175" class="node-label">Tokenizer</text>
+  <text x="432.5" y="198" class="node-detail">Encode prompt / decode tokens</text>
+
+  <rect x="615" y="140" width="180" height="82" rx="12" class="node"/>
+  <text x="705" y="175" class="node-label">Input token IDs</text>
+  <text x="705" y="198" class="node-detail">Prompt encoded</text>
+
+  <rect x="48" y="382" width="195" height="82" rx="12" class="node"/>
+  <text x="145.5" y="417" class="node-label">GGUF model file</text>
+  <text x="145.5" y="440" class="node-detail">Metadata, vocabulary, weights</text>
+
+  <rect x="320" y="382" width="225" height="82" rx="12" class="node-blue"/>
+  <text x="432.5" y="417" class="node-label">GGUF reader</text>
+  <text x="432.5" y="440" class="node-detail">Metadata + mapped tensors</text>
+
+  <rect x="615" y="382" width="180" height="82" rx="12" class="node"/>
+  <text x="705" y="417" class="node-label">Model weights</text>
+  <text x="705" y="440" class="node-detail">Config and tensor views</text>
+
+  <rect x="845" y="105" width="310" height="390" rx="16" fill="#eef4ff" stroke="#8ba9dc" stroke-width="2"/>
+  <text x="1000" y="136" class="section-label" text-anchor="middle">INFERENCE ENGINE</text>
+  <rect x="880" y="158" width="240" height="86" rx="11" class="node-blue"/>
+  <text x="1000" y="193" class="node-label">Transformer forward pass</text>
+  <text x="1000" y="216" class="node-detail">Attention, RoPE, RMSNorm, SwiGLU</text>
+
+  <rect x="880" y="278" width="240" height="76" rx="11" class="node-green"/>
+  <text x="1000" y="311" class="node-label">Scalar CPU backend</text>
+  <text x="1000" y="334" class="node-detail">Readable, unoptimized operations</text>
+
+  <rect x="880" y="392" width="240" height="66" rx="11" class="node-purple"/>
+  <text x="1000" y="420" class="node-label">Last-token logits</text>
+  <text x="1000" y="441" class="node-detail">Scores across the vocabulary</text>
+
+  <rect x="840" y="558" width="225" height="76" rx="12" class="node-blue"/>
+  <text x="952.5" y="591" class="node-label">Greedy token selection</text>
+  <text x="952.5" y="614" class="node-detail">Choose the highest score</text>
+
+  <rect x="1080" y="558" width="104" height="76" rx="12" class="node-green"/>
+  <text x="1132" y="591" class="node-label">Text</text>
+  <text x="1132" y="614" class="node-detail">Decoded text</text>
+
+  <rect x="320" y="558" width="250" height="76" rx="12" class="node-purple"/>
+  <text x="445" y="591" class="node-label">Optional profiler</text>
+  <text x="445" y="614" class="node-detail">Operation timing + peak RSS</text>
+
+  <path d="M243 181 H320" class="edge"/>
+  <path d="M545 181 H615" class="edge"/>
+  <path d="M243 423 H320" class="edge"/>
+  <path d="M545 423 H615" class="edge"/>
+  <path d="M145 382 V300 H432 V222" class="edge"/>
+  <text x="260" y="291" class="edge-label">vocabulary</text>
+
+  <path d="M795 181 H880" class="edge-accent"/>
+  <path d="M795 423 H825 V220 H880" class="edge-accent"/>
+  <text x="802" y="410" class="edge-label">weights</text>
+  <path d="M1000 244 V278" class="edge"/>
+  <path d="M1000 354 V392" class="edge"/>
+  <path d="M1000 458 V558" class="edge-accent"/>
+  <path d="M1065 596 H1080" class="edge-accent"/>
+  <path d="M880 318 H790 V596 H570" class="edge-dashed"/>
+  <text x="620" y="584" class="edge-label">profile</text>
+  <path d="M840 610 H735 V250 H705 V222" class="edge-dashed"/>
+  <text x="744" y="270" class="edge-label">append token and repeat</text>
+</svg>
