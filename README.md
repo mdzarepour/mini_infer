@@ -5,8 +5,6 @@ for CPUs. It is an **educational tutorial project**: its purpose is to make the
 fundamentals of LLM inference easier to understand by implementing the model's
 forward pass instead of hiding it behind a high-level inference runtime.
 
-The project accompanies a tutorial series on LLM inference. The first part is
-available here: [Watch Part 1](https://youtu.be/ASsL_czEuLA).
 
 ## Why I Built This
 
