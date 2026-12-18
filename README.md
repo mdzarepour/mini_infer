@@ -128,9 +128,3 @@ Python tools require their respective packages to be installed separately.
 | `bench/` | CPU hardware probe programs. |
 | `cmake/` | Dependency setup and the llama.cpp patch used by the build. |
 
-## Tutorial Mindset
-
-The baseline is intentionally simple and can be very slow. That is useful for
-the tutorial: the aim is to understand what inference does, establish
-correctness, measure the costs, and then explore optimizations without
-obscuring the underlying operations.
